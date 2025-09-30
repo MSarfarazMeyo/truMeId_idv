@@ -1,0 +1,21 @@
+{
+  "name": "@trumeid/service-api",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sfn": "^3.613.0",
+    "@aws-sdk/client-dynamodb": "^3.613.0",
+    "@aws-sdk/lib-dynamodb": "^3.613.0",
+    "@aws-sdk/client-sts": "^3.613.0",
+    "@aws-sdk/client-s3": "^3.613.0",
+    "@aws-sdk/s3-request-presigner": "^3.613.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

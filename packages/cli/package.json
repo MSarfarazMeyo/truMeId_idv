@@ -1,0 +1,24 @@
+{
+  "name": "@trumeid/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "trumeid": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.613.0",
+    "@aws-sdk/lib-dynamodb": "^3.613.0",
+    "@aws-sdk/client-secrets-manager": "^3.613.0",
+    "@aws-sdk/client-sts": "^3.613.0",
+    "@aws-sdk/client-s3": "^3.613.0",
+    "yargs": "^17.7.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

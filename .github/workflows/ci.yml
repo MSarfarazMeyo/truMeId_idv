@@ -1,0 +1,63 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm ci || npm i
+      - name: Build workspaces
+        run: npm run build --workspaces
+
+  synth:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install CDK
+        run: npm i -g aws-cdk
+      - name: Install deps
+        run: npm ci || npm i
+      - name: CDK Synth
+        working-directory: infra
+        run: npm run synth
+
+  deploy-staging:
+    if: github.ref == 'refs/heads/main'
+    needs: [build-test, synth]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Install CDK
+        run: npm i -g aws-cdk
+      - name: Install deps
+        run: npm ci || npm i
+      - name: Deploy all stacks
+        working-directory: infra
+        env:
+          CDK_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
+        run: npm run deploy

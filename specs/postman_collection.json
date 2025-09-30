@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "TruMeID IDV API",
+    "_postman_id": "f5b3f9f2-0000-4000-8000-000000000001",
+    "description": "TruMeID IDV collection with HMAC pre-request script",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Verification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Tenant-Id",
+            "value": "{{tenantId}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idemKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/verifications",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "verifications"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"externalRef\": \"ext-123\", \"document\": {\"kind\": \"ID_CARD\", \"country\": \"TT\"}, \"storage\": {\"model\": \"PROVIDER_S3\"}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Attach Liveness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Tenant-Id",
+            "value": "{{tenantId}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idemKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/verifications/{{verificationId}}/events/liveness",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "verifications",
+            "{{verificationId}}",
+            "events",
+            "liveness"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livenessResultId\": \"livr_abc123\"}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirm",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Tenant-Id",
+            "value": "{{tenantId}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idemKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/verifications/{{verificationId}}:confirm",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "verifications",
+            "{{verificationId}}:confirm"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Verification",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Tenant-Id",
+            "value": "{{tenantId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/verifications/{{verificationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "verifications",
+            "{{verificationId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const ts = Math.floor(Date.now()/1000).toString();",
+          "pm.variables.set('ts', ts);",
+          "const method = pm.request.method;",
+          "const path = pm.request.url.getPath();",
+          "let body = '';",
+          "if (['POST','PUT','PATCH'].includes(method)) {",
+          "  try { body = pm.request.body ? pm.request.body.raw || '' : ''; } catch(e) {}",
+          "}",
+          "const hash = CryptoJS.SHA256(CryptoJS.enc.Utf8.parse(body)).toString();",
+          "const canonical = ts + '\\n' + method + '\\n' + path + '\\n' + hash;",
+          "const secret = pm.collectionVariables.get('secret');",
+          "const keyId = pm.collectionVariables.get('keyId');",
+          "const sig = CryptoJS.HmacSHA256(CryptoJS.enc.Utf8.parse(canonical), CryptoJS.enc.Utf8.parse(secret)).toString();",
+          "pm.request.headers.add({ key: 'X-Timestamp', value: ts });",
+          "pm.request.headers.add({ key: 'Authorization', value: `Bearer keyId=${keyId}, signature=${sig}, ts=${ts}` });"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.trumeid.com"
+    },
+    {
+      "key": "tenantId",
+      "value": "tenant-123"
+    },
+    {
+      "key": "keyId",
+      "value": "key_abc123"
+    },
+    {
+      "key": "secret",
+      "value": "sk_..."
+    },
+    {
+      "key": "idemKey",
+      "value": "00000000-0000-4000-a000-000000000000"
+    },
+    {
+      "key": "verificationId",
+      "value": "verif_..."
+    }
+  ]
+}

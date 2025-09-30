@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: TruMeID IDV API
+  version: "1.0.0"
+  description: TruMeID-branded IDV API (ID doc validate + liveness + face compare) with tenant HMAC, idempotency, signed webhooks, audit/usage.
+servers:
+  - url: https://api.trumeid.com
+security:
+  - HmacAuth: []
+components:
+  securitySchemes:
+    HmacAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: HMAC-SHA256
+  headers:
+    X-Tenant-Id:
+      schema: { type: string }
+    Idempotency-Key:
+      schema: { type: string, format: uuid }
+    X-Timestamp:
+      schema: { type: string }
+    X-Signature:
+      schema: { type: string }
+  schemas:
+    CreateVerificationRequest:
+      type: object
+      required: [externalRef, document, storage]
+      properties:
+        externalRef: { type: string }
+        document:
+          type: object
+          required: [kind]
+          properties:
+            kind: { type: string, enum: [ID_CARD, PASSPORT, DRIVERS_LICENSE] }
+            country: { type: string }
+        storage:
+          type: object
+          required: [model]
+          properties:
+            model: { type: string, enum: [CUSTOMER_S3, PROVIDER_S3] }
+            customerBucket: { type: string }
+            customerKeyPrefix: { type: string }
+        callbacks:
+          type: object
+          properties:
+            webhookUrl: { type: string, format: uri }
+            webhookSecretId: { type: string }
+        policyOverride:
+          type: object
+          properties:
+            rejectIfExpired: { type: boolean }
+            minLivenessScore: { type: number }
+            minFaceSimilarity: { type: number }
+            reviewBelow: { type: number }
+            allowedCountries: { type: array, items: { type: string } }
+    Verification:
+      type: object
+      required: [verificationId, status, createdAt]
+      properties:
+        verificationId: { type: string }
+        status: { type: string, enum: [CREATED, PROCESSING, REVIEW, PASSED, FAILED] }
+        document:
+          type: object
+          properties:
+            kind: { type: string }
+            country: { type: string }
+            summary:
+              type: object
+              properties:
+                idNumber: { type: string }
+                firstName: { type: string }
+                lastName: { type: string }
+                dob: { type: string, format: date }
+                expiry: { type: string, format: date }
+                confidence: { type: number }
+        liveness:
+          type: object
+          properties:
+            score: { type: number }
+            resultId: { type: string }
+        faceCompare:
+          type: object
+          properties:
+            similarity: { type: number }
+        decision:
+          type: object
+          properties:
+            outcome: { type: string, enum: [PASS, REVIEW, FAIL] }
+            reasons: { type: array, items: { type: string } }
+        policySnapshot:
+          type: object
+        storagePointers:
+          type: object
+          properties:
+            customerBucket: { type: string }
+            customerKeyPrefix: { type: string }
+        auditIds:
+          type: object
+          properties:
+            requestHash: { type: string }
+            responseHash: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    LivenessEvent:
+      type: object
+      required: [livenessResultId]
+      properties:
+        livenessResultId: { type: string }
+        metadata:
+          type: object
+          additionalProperties: true
+    ConfirmResponse:
+      type: object
+      properties:
+        verificationId: { type: string }
+        status: { type: string, enum: [PROCESSING] }
+    WebhookEnvelope:
+      type: object
+      required: [event, data, deliveryId, timestamp]
+      properties:
+        event: { type: string, enum: [verification.created, verification.processing, verification.updated, audit.export.ready, usage.quota.threshold] }
+        deliveryId: { type: string, format: uuid }
+        timestamp: { type: string }
+        data:
+          anyOf:
+            - $ref: '#/components/schemas/Verification'
+            - type: object
+              properties:
+                exportUrl: { type: string, format: uri }
+                tenantId: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [BAD_REQUEST, UNAUTHORIZED, INVALID_SIGNATURE, IDEMPOTENT_REPLAY, DOC_VALIDATION_FAILED, LIVENESS_TIMEOUT, LIVENESS_INVALID, FACE_MISMATCH, POLICY_DENIED, STORAGE_ACCESS_DENIED, RATE_LIMITED, INTERNAL_ERROR]
+            message: { type: string }
+            details: { type: object, additionalProperties: true }
+paths:
+  /v1/verifications:
+    post:
+      summary: Create a verification
+      parameters:
+        - in: header; name: X-Tenant-Id; required: true; schema: { type: string }
+        - in: header; name: Idempotency-Key; required: true; schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CreateVerificationRequest' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Verification' } } } }
+        default: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /v1/verifications/{id}/events/liveness:
+    post:
+      summary: Attach liveness result
+      parameters:
+        - in: header; name: X-Tenant-Id; required: true; schema: { type: string }
+        - in: header; name: Idempotency-Key; required: true; schema: { type: string, format: uuid }
+        - in: path; name: id; required: true; schema: { type: string }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LivenessEvent' } } }
+      responses:
+        '202': { description: Accepted, content: { application/json: { schema: { $ref: '#/components/schemas/Verification' } } } }
+        default: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /v1/verifications/{id}:confirm:
+    post:
+      summary: Confirm inputs; start processing
+      parameters:
+        - in: header; name: X-Tenant-Id; required: true; schema: { type: string }
+        - in: header; name: Idempotency-Key; required: true; schema: { type: string, format: uuid }
+        - in: path; name: id; required: true; schema: { type: string }
+      responses:
+        '202': { description: Processing, content: { application/json: { schema: { $ref: '#/components/schemas/ConfirmResponse' } } } }
+        default: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /v1/verifications/{id}:
+    get:
+      summary: Get verification
+      parameters:
+        - in: header; name: X-Tenant-Id; required: true; schema: { type: string }
+        - in: path; name: id; required: true; schema: { type: string }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Verification' } } } }
+        default: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /v1/tenants/exports/audit:
+    post:
+      summary: Request audit export
+      parameters:
+        - in: header; name: X-Tenant-Id; required: true; schema: { type: string }
+        - in: header; name: Idempotency-Key; required: true; schema: { type: string, format: uuid }
+      responses:
+        '202': { description: Accepted, content: { application/json: { schema: { type: object, properties: { jobId: { type: string } } } } } }
+        default: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }

@@ -1,0 +1,17 @@
+{
+  "name": "@trumeid/engine-iddoc",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.613.0",
+    "@aws-sdk/client-s3": "^3.613.0"
+  }
+}

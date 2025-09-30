@@ -1,0 +1,16 @@
+{
+  "name": "@trumeid/engine-liveness",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-rekognition": "^3.613.0"
+  }
+}

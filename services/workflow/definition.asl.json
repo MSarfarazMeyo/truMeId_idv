@@ -1,0 +1,56 @@
+{
+  "Comment": "TruMeID Verification Workflow",
+  "StartAt": "ValidateIdDocument",
+  "States": {
+    "ValidateIdDocument": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName.$": "$.lambdas.validateId",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$",
+      "Next": "FetchLivenessResult"
+    },
+    "FetchLivenessResult": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName.$": "$.lambdas.fetchLiveness",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$",
+      "Next": "FaceCompare"
+    },
+    "FaceCompare": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName.$": "$.lambdas.faceCompare",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$",
+      "Next": "PolicyDecision"
+    },
+    "PolicyDecision": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName.$": "$.lambdas.policyDecision",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$",
+      "Next": "PersistAndEmit"
+    },
+    "PersistAndEmit": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName.$": "$.lambdas.persistAndEmit",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$",
+      "End": true
+    }
+  }
+}

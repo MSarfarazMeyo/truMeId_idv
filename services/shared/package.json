@@ -1,0 +1,18 @@
+{
+  "name": "@trumeid/shared",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.613.0",
+    "@aws-sdk/lib-dynamodb": "^3.613.0",
+    "crypto-js": "^4.2.0"
+  }
+}

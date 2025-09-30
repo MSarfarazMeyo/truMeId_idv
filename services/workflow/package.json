@@ -1,0 +1,19 @@
+{
+  "name": "@trumeid/workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@trumeid/engine-iddoc": "0.1.0",
+    "@trumeid/engine-liveness": "0.1.0",
+    "@trumeid/engine-facecompare": "0.1.0",
+    "@trumeid/policy": "0.1.0"
+  }
+}

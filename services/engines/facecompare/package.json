@@ -1,0 +1,16 @@
+{
+  "name": "@trumeid/engine-facecompare",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-rekognition": "^3.613.0"
+  }
+}

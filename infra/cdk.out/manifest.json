@@ -1,0 +1,781 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "TruMeID-Networking.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TruMeID-Networking.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TruMeID-Networking": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://811126580896/us-east-1",
+      "properties": {
+        "templateFile": "TruMeID-Networking.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-deploy-role-811126580896-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-cfn-exec-role-811126580896-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-811126580896-us-east-1/f3c0214ee082ae113797a4884ca76baecfe94aaf78fae61a16c1b931d43cb400.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TruMeID-Networking.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-lookup-role-811126580896-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TruMeID-Networking.assets"
+      ],
+      "metadata": {
+        "/TruMeID-Networking/Vpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Vpc8378EB38"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1Subnet5C2D37C4"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1RouteTable6C95E38E"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1RouteTableAssociation97140677"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1DefaultRoute3DA9E72A"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/EIP": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1EIPD7E02669"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet1/NATGateway": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet1NATGateway4D7517AA"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet2Subnet691E08A3"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet2RouteTable94F7E489"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet2RouteTableAssociationDD5762D8"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PublicSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPublicSubnet2DefaultRoute97F91067"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet1Subnet536B997A"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet1RouteTableB2C5B500"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet1RouteTableAssociation70C59FA6"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet1DefaultRouteBE02A9ED"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet2Subnet3788AAA1"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet2RouteTableA678073B"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet2RouteTableAssociationA89CAD56"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/PrivateSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcPrivateSubnet2DefaultRoute060D2087"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcIGWD7BA715C"
+          }
+        ],
+        "/TruMeID-Networking/Vpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcVPCGWBF912B6E"
+          }
+        ],
+        "/TruMeID-Networking/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TruMeID-Networking/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TruMeID-Networking/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TruMeID-Networking"
+    },
+    "TruMeID-Data.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TruMeID-Data.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TruMeID-Data": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://811126580896/us-east-1",
+      "properties": {
+        "templateFile": "TruMeID-Data.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-deploy-role-811126580896-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-cfn-exec-role-811126580896-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-811126580896-us-east-1/92ca6e25a384c609255974f80eaa54931eb501d8e8d20ef71ee3670cb2a4c5c0.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TruMeID-Data.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-lookup-role-811126580896-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TruMeID-Data.assets"
+      ],
+      "metadata": {
+        "/TruMeID-Data/Verifications/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Verifications83EAA2F4"
+          }
+        ],
+        "/TruMeID-Data/Tenants/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TenantsA9C48FD3"
+          }
+        ],
+        "/TruMeID-Data/Audit/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Audit3D8ADE0A"
+          }
+        ],
+        "/TruMeID-Data/Usage/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Usage04F2BA28"
+          }
+        ],
+        "/TruMeID-Data/Idempotency/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IdempotencyC15CBC33"
+          }
+        ],
+        "/TruMeID-Data/ProviderBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProviderBucketA2DB335B"
+          }
+        ],
+        "/TruMeID-Data/ProviderBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProviderBucketPolicy6D10C422"
+          }
+        ],
+        "/TruMeID-Data/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TruMeID-Data/Exports/Output{\"Fn::GetAtt\":[\"TenantsA9C48FD3\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttTenantsA9C48FD3ArnEE613C09"
+          }
+        ],
+        "/TruMeID-Data/Exports/Output{\"Ref\":\"TenantsA9C48FD3\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefTenantsA9C48FD369D8296E"
+          }
+        ],
+        "/TruMeID-Data/Exports/Output{\"Fn::GetAtt\":[\"Verifications83EAA2F4\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+          }
+        ],
+        "/TruMeID-Data/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TruMeID-Data/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TruMeID-Data"
+    },
+    "TruMeID-Observability.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TruMeID-Observability.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TruMeID-Observability": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://811126580896/us-east-1",
+      "properties": {
+        "templateFile": "TruMeID-Observability.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-deploy-role-811126580896-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-cfn-exec-role-811126580896-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-811126580896-us-east-1/ab4a4d59f71be1982310ec787aefab73102c4fe3cf5d5712b36721a7e761c1e3.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TruMeID-Observability.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-lookup-role-811126580896-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TruMeID-Data",
+        "TruMeID-Observability.assets"
+      ],
+      "metadata": {
+        "/TruMeID-Observability/WebhookDLQ/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebhookDLQ42AE1751"
+          }
+        ],
+        "/TruMeID-Observability/WebhookDLQ/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebhookDLQPolicy1B39F462"
+          }
+        ],
+        "/TruMeID-Observability/WebhookDispatcher/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebhookDispatcherServiceRole56B9F162"
+          }
+        ],
+        "/TruMeID-Observability/WebhookDispatcher/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebhookDispatcherServiceRoleDefaultPolicyF4B0CAC8"
+          }
+        ],
+        "/TruMeID-Observability/WebhookDispatcher/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebhookDispatcherD7D0598A"
+          }
+        ],
+        "/TruMeID-Observability/VerificationUpdatedRule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VerificationUpdatedRuleFB3DB1DB"
+          }
+        ],
+        "/TruMeID-Observability/VerificationUpdatedRule/AllowEventRuleTruMeIDObservabilityWebhookDispatcher130F4173": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VerificationUpdatedRuleAllowEventRuleTruMeIDObservabilityWebhookDispatcher130F4173BDFED00A"
+          }
+        ],
+        "/TruMeID-Observability/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TruMeID-Observability/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TruMeID-Observability/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TruMeID-Observability"
+    },
+    "TruMeID-Workflow.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TruMeID-Workflow.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TruMeID-Workflow": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://811126580896/us-east-1",
+      "properties": {
+        "templateFile": "TruMeID-Workflow.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-deploy-role-811126580896-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-cfn-exec-role-811126580896-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-811126580896-us-east-1/baefe12ba04900f87c0d79f72c624eae116941271dc584fae0975d38e1f513e7.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TruMeID-Workflow.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-lookup-role-811126580896-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TruMeID-Workflow.assets"
+      ],
+      "metadata": {
+        "/TruMeID-Workflow/ValidateIdHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ValidateIdHandlerServiceRole6051CAC2"
+          }
+        ],
+        "/TruMeID-Workflow/ValidateIdHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ValidateIdHandler74948112"
+          }
+        ],
+        "/TruMeID-Workflow/FetchLivenessHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FetchLivenessHandlerServiceRole421AF1BA"
+          }
+        ],
+        "/TruMeID-Workflow/FetchLivenessHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FetchLivenessHandler86BBF318"
+          }
+        ],
+        "/TruMeID-Workflow/FaceCompareHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FaceCompareHandlerServiceRoleA987AFB5"
+          }
+        ],
+        "/TruMeID-Workflow/FaceCompareHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FaceCompareHandlerDDC480D3"
+          }
+        ],
+        "/TruMeID-Workflow/PolicyDecisionHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PolicyDecisionHandlerServiceRole385BBCEE"
+          }
+        ],
+        "/TruMeID-Workflow/PolicyDecisionHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PolicyDecisionHandlerEAC2D594"
+          }
+        ],
+        "/TruMeID-Workflow/PersistAndEmitHandler/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PersistAndEmitHandlerServiceRole71CA76D9"
+          }
+        ],
+        "/TruMeID-Workflow/PersistAndEmitHandler/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PersistAndEmitHandlerA7720876"
+          }
+        ],
+        "/TruMeID-Workflow/StateMachineRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StateMachineRole78EC082E"
+          }
+        ],
+        "/TruMeID-Workflow/StateMachineRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StateMachineRoleDefaultPolicy433448B5"
+          }
+        ],
+        "/TruMeID-Workflow/VerificationStateMachine": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VerificationStateMachine"
+          }
+        ],
+        "/TruMeID-Workflow/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TruMeID-Workflow/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TruMeID-Workflow/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TruMeID-Workflow"
+    },
+    "TruMeID-Api.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "TruMeID-Api.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "TruMeID-Api": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://811126580896/us-east-1",
+      "properties": {
+        "templateFile": "TruMeID-Api.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-deploy-role-811126580896-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-cfn-exec-role-811126580896-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-811126580896-us-east-1/8797fa879b42d967821b0eea149cceec2e9d8c5caf7fb47ab75e32d144ccce3f.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "TruMeID-Api.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-lookup-role-811126580896-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "TruMeID-Data",
+        "TruMeID-Api.assets"
+      ],
+      "metadata": {
+        "/TruMeID-Api/Api/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiF70053CD"
+          }
+        ],
+        "/TruMeID-Api/Api/CloudWatchRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiCloudWatchRole73EC6FC4"
+          }
+        ],
+        "/TruMeID-Api/Api/Account": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiAccountA18C9B29"
+          }
+        ],
+        "/TruMeID-Api/Api/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiDeploymentB17BE62D737ed478489f9818afac21bf992e3510"
+          }
+        ],
+        "/TruMeID-Api/Api/DeploymentStage.v1/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiDeploymentStagev102147F91"
+          }
+        ],
+        "/TruMeID-Api/Api/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiEndpoint4F160690"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsC8CC78E1"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Apiverificationsid7A69EAE1"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/GET/ApiPermission.TruMeIDApi843461F6.GET..verifications.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidGETApiPermissionTruMeIDApi843461F6GETverificationsidE178E4A5"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/GET/ApiPermission.Test.TruMeIDApi843461F6.GET..verifications.{id}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidGETApiPermissionTestTruMeIDApi843461F6GETverificationsidC58EB1D0"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidGET4B30ABAD"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/events/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsideventsBEBDA30F"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/events/liveness/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Apiverificationsideventsliveness3D1823B8"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/ApiPermission.TruMeIDApi843461F6.POST..verifications.{id}.events.liveness": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsideventslivenessPOSTApiPermissionTruMeIDApi843461F6POSTverificationsideventslivenessA1AA040C"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/ApiPermission.Test.TruMeIDApi843461F6.POST..verifications.{id}.events.liveness": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsideventslivenessPOSTApiPermissionTestTruMeIDApi843461F6POSTverificationsideventsliveness66E316AF"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsideventslivenessPOST271E8C69"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/confirm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidconfirmC6362DDB"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/ApiPermission.TruMeIDApi843461F6.POST..verifications.{id}.confirm": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidconfirmPOSTApiPermissionTruMeIDApi843461F6POSTverificationsidconfirm93288BA1"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/ApiPermission.Test.TruMeIDApi843461F6.POST..verifications.{id}.confirm": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidconfirmPOSTApiPermissionTestTruMeIDApi843461F6POSTverificationsidconfirmF97A02F6"
+          }
+        ],
+        "/TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiverificationsidconfirmPOST1462EF2E"
+          }
+        ],
+        "/TruMeID-Api/createVerification/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "createVerificationServiceRoleCC13355C"
+          }
+        ],
+        "/TruMeID-Api/createVerification/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "createVerificationServiceRoleDefaultPolicyB115E073"
+          }
+        ],
+        "/TruMeID-Api/createVerification/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "createVerification4ACC18DE"
+          }
+        ],
+        "/TruMeID-Api/attachLiveness/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "attachLivenessServiceRoleD73EE080"
+          }
+        ],
+        "/TruMeID-Api/attachLiveness/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "attachLivenessServiceRoleDefaultPolicy33AD7454"
+          }
+        ],
+        "/TruMeID-Api/attachLiveness/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "attachLiveness6785388B"
+          }
+        ],
+        "/TruMeID-Api/confirmVerification/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "confirmVerificationServiceRoleF379CB67"
+          }
+        ],
+        "/TruMeID-Api/confirmVerification/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "confirmVerificationServiceRoleDefaultPolicyB414CC17"
+          }
+        ],
+        "/TruMeID-Api/confirmVerification/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "confirmVerification9A29C07A"
+          }
+        ],
+        "/TruMeID-Api/getVerification/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "getVerificationServiceRole3E382815"
+          }
+        ],
+        "/TruMeID-Api/getVerification/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "getVerificationServiceRoleDefaultPolicy8F916D7B"
+          }
+        ],
+        "/TruMeID-Api/getVerification/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "getVerificationB35D79BD"
+          }
+        ],
+        "/TruMeID-Api/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/TruMeID-Api/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/TruMeID-Api/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "TruMeID-Api"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

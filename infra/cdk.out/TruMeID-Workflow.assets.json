@@ -1,0 +1,34 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "b774826ea29598bb78da03d0e95728359b2df11c1c89e80aa20bff4e471902fb": {
+      "source": {
+        "path": "asset.b774826ea29598bb78da03d0e95728359b2df11c1c89e80aa20bff4e471902fb",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "811126580896-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-811126580896-us-east-1",
+          "objectKey": "b774826ea29598bb78da03d0e95728359b2df11c1c89e80aa20bff4e471902fb.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-file-publishing-role-811126580896-us-east-1"
+        }
+      }
+    },
+    "baefe12ba04900f87c0d79f72c624eae116941271dc584fae0975d38e1f513e7": {
+      "source": {
+        "path": "TruMeID-Workflow.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "811126580896-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-811126580896-us-east-1",
+          "objectKey": "baefe12ba04900f87c0d79f72c624eae116941271dc584fae0975d38e1f513e7.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-file-publishing-role-811126580896-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

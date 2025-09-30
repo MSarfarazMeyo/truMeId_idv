@@ -1,0 +1,20 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "f3c0214ee082ae113797a4884ca76baecfe94aaf78fae61a16c1b931d43cb400": {
+      "source": {
+        "path": "TruMeID-Networking.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "811126580896-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-811126580896-us-east-1",
+          "objectKey": "f3c0214ee082ae113797a4884ca76baecfe94aaf78fae61a16c1b931d43cb400.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::811126580896:role/cdk-hnb659fds-file-publishing-role-811126580896-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

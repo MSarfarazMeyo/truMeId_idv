@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getVerification = exports.confirmVerification = exports.attachLiveness = exports.createVerification = void 0;
+var createVerification_1 = require("./routes/createVerification");
+Object.defineProperty(exports, "createVerification", { enumerable: true, get: function () { return createVerification_1.handler; } });
+var attachLiveness_1 = require("./routes/attachLiveness");
+Object.defineProperty(exports, "attachLiveness", { enumerable: true, get: function () { return attachLiveness_1.handler; } });
+var confirmVerification_1 = require("./routes/confirmVerification");
+Object.defineProperty(exports, "confirmVerification", { enumerable: true, get: function () { return confirmVerification_1.handler; } });
+var getVerification_1 = require("./routes/getVerification");
+Object.defineProperty(exports, "getVerification", { enumerable: true, get: function () { return getVerification_1.handler; } });

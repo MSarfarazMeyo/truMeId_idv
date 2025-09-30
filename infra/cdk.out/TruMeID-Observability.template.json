@@ -1,0 +1,263 @@
+{
+ "Resources": {
+  "WebhookDLQ42AE1751": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "MessageRetentionPeriod": 1209600
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/WebhookDLQ/Resource"
+   }
+  },
+  "WebhookDLQPolicy1B39F462": {
+   "Type": "AWS::SQS::QueuePolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sqs:SendMessage",
+       "Condition": {
+        "ArnEquals": {
+         "aws:SourceArn": {
+          "Fn::GetAtt": [
+           "VerificationUpdatedRuleFB3DB1DB",
+           "Arn"
+          ]
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "events.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::GetAtt": [
+         "WebhookDLQ42AE1751",
+         "Arn"
+        ]
+       },
+       "Sid": "AllowEventRuleTruMeIDObservabilityVerificationUpdatedRule400F5EA2"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Queues": [
+     {
+      "Ref": "WebhookDLQ42AE1751"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/WebhookDLQ/Policy/Resource"
+   }
+  },
+  "WebhookDispatcherServiceRole56B9F162": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/WebhookDispatcher/ServiceRole/Resource"
+   }
+  },
+  "WebhookDispatcherServiceRoleDefaultPolicyF4B0CAC8": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:GetItem",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttTenantsA9C48FD3ArnEE613C09"
+       }
+      },
+      {
+       "Action": "secretsmanager:GetSecretValue",
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "WebhookDispatcherServiceRoleDefaultPolicyF4B0CAC8",
+    "Roles": [
+     {
+      "Ref": "WebhookDispatcherServiceRole56B9F162"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/WebhookDispatcher/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "WebhookDispatcherD7D0598A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-811126580896-us-east-1",
+     "S3Key": "378c9edaba5adc0bfb5203aaac385997cf441b7ee55b1baaa4468c6df97c341e.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TENANTS_TABLE": {
+       "Fn::ImportValue": "TruMeID-Data:ExportsOutputRefTenantsA9C48FD369D8296E"
+      }
+     }
+    },
+    "Handler": "src/dispatcher.handler",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "WebhookDispatcherServiceRole56B9F162",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "WebhookDispatcherServiceRoleDefaultPolicyF4B0CAC8",
+    "WebhookDispatcherServiceRole56B9F162"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/WebhookDispatcher/Resource",
+    "aws:asset:path": "asset.378c9edaba5adc0bfb5203aaac385997cf441b7ee55b1baaa4468c6df97c341e",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "VerificationUpdatedRuleFB3DB1DB": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "EventPattern": {
+     "source": [
+      "trumeid.verification"
+     ],
+     "detail-type": [
+      "verification.updated"
+     ]
+    },
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "WebhookDispatcherD7D0598A",
+        "Arn"
+       ]
+      },
+      "DeadLetterConfig": {
+       "Arn": {
+        "Fn::GetAtt": [
+         "WebhookDLQ42AE1751",
+         "Arn"
+        ]
+       }
+      },
+      "Id": "Target0",
+      "RetryPolicy": {
+       "MaximumEventAgeInSeconds": 43200,
+       "MaximumRetryAttempts": 6
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/VerificationUpdatedRule/Resource"
+   }
+  },
+  "VerificationUpdatedRuleAllowEventRuleTruMeIDObservabilityWebhookDispatcher130F4173BDFED00A": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "WebhookDispatcherD7D0598A",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "VerificationUpdatedRuleFB3DB1DB",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/VerificationUpdatedRule/AllowEventRuleTruMeIDObservabilityWebhookDispatcher130F4173"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02MXY7CMAyEz8K7a6AVB4CVeIZyAGRSg0zTRNQJaBXl7itSfvbFM/Z4vhqXqwYXM3poZbq+snLCdAhkeqCHHpPeFNM+cmT4ObvJlLnzVszv5zitGSwNp44wbaMzQbx7Pvz3Ox4HURXvMggNmFpvC7roF/rmaXMkVQ6K66eANriJpuewIWXgO7ugmNr4gkTLOUPL6uNoGErnEOgi7lLyV5DB+Y7xqvN73eAKF7OrilRjdEEGxnbSPxISF14cAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Observability/CDKMetadata/Default"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

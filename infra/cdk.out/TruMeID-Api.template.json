@@ -1,0 +1,1030 @@
+{
+ "Resources": {
+  "ApiF70053CD": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Name": "TruMeID IDV API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Resource"
+   }
+  },
+  "ApiCloudWatchRole73EC6FC4": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/CloudWatchRole/Resource"
+   }
+  },
+  "ApiAccountA18C9B29": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "ApiCloudWatchRole73EC6FC4",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "ApiF70053CD"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Account"
+   }
+  },
+  "ApiDeploymentB17BE62D737ed478489f9818afac21bf992e3510": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Automatically created by the RestApi construct",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "DependsOn": [
+    "ApiverificationsidconfirmPOST1462EF2E",
+    "ApiverificationsidconfirmC6362DDB",
+    "ApiverificationsideventslivenessPOST271E8C69",
+    "Apiverificationsideventsliveness3D1823B8",
+    "ApiverificationsideventsBEBDA30F",
+    "ApiverificationsidGET4B30ABAD",
+    "Apiverificationsid7A69EAE1",
+    "ApiverificationsC8CC78E1"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Deployment/Resource"
+   }
+  },
+  "ApiDeploymentStagev102147F91": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "ApiDeploymentB17BE62D737ed478489f9818afac21bf992e3510"
+    },
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "StageName": "v1"
+   },
+   "DependsOn": [
+    "ApiAccountA18C9B29"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/DeploymentStage.v1/Resource"
+   }
+  },
+  "ApiverificationsC8CC78E1": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "ApiF70053CD",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "verifications",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/Resource"
+   }
+  },
+  "Apiverificationsid7A69EAE1": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiverificationsC8CC78E1"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/Resource"
+   }
+  },
+  "ApiverificationsidGETApiPermissionTruMeIDApi843461F6GETverificationsidE178E4A5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "getVerificationB35D79BD",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/",
+       {
+        "Ref": "ApiDeploymentStagev102147F91"
+       },
+       "/GET/verifications/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/GET/ApiPermission.TruMeIDApi843461F6.GET..verifications.{id}"
+   }
+  },
+  "ApiverificationsidGETApiPermissionTestTruMeIDApi843461F6GETverificationsidC58EB1D0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "getVerificationB35D79BD",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/test-invoke-stage/GET/verifications/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/GET/ApiPermission.Test.TruMeIDApi843461F6.GET..verifications.{id}"
+   }
+  },
+  "ApiverificationsidGET4B30ABAD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "getVerificationB35D79BD",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "Apiverificationsid7A69EAE1"
+    },
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/GET/Resource"
+   }
+  },
+  "ApiverificationsideventsBEBDA30F": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "Apiverificationsid7A69EAE1"
+    },
+    "PathPart": "events",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/events/Resource"
+   }
+  },
+  "Apiverificationsideventsliveness3D1823B8": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ApiverificationsideventsBEBDA30F"
+    },
+    "PathPart": "liveness",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/events/liveness/Resource"
+   }
+  },
+  "ApiverificationsideventslivenessPOSTApiPermissionTruMeIDApi843461F6POSTverificationsideventslivenessA1AA040C": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "attachLiveness6785388B",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/",
+       {
+        "Ref": "ApiDeploymentStagev102147F91"
+       },
+       "/POST/verifications/*/events/liveness"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/ApiPermission.TruMeIDApi843461F6.POST..verifications.{id}.events.liveness"
+   }
+  },
+  "ApiverificationsideventslivenessPOSTApiPermissionTestTruMeIDApi843461F6POSTverificationsideventsliveness66E316AF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "attachLiveness6785388B",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/test-invoke-stage/POST/verifications/*/events/liveness"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/ApiPermission.Test.TruMeIDApi843461F6.POST..verifications.{id}.events.liveness"
+   }
+  },
+  "ApiverificationsideventslivenessPOST271E8C69": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "attachLiveness6785388B",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "Apiverificationsideventsliveness3D1823B8"
+    },
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/events/liveness/POST/Resource"
+   }
+  },
+  "ApiverificationsidconfirmC6362DDB": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "Apiverificationsid7A69EAE1"
+    },
+    "PathPart": "confirm",
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/confirm/Resource"
+   }
+  },
+  "ApiverificationsidconfirmPOSTApiPermissionTruMeIDApi843461F6POSTverificationsidconfirm93288BA1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "confirmVerification9A29C07A",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/",
+       {
+        "Ref": "ApiDeploymentStagev102147F91"
+       },
+       "/POST/verifications/*/confirm"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/ApiPermission.TruMeIDApi843461F6.POST..verifications.{id}.confirm"
+   }
+  },
+  "ApiverificationsidconfirmPOSTApiPermissionTestTruMeIDApi843461F6POSTverificationsidconfirmF97A02F6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "confirmVerification9A29C07A",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:811126580896:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/test-invoke-stage/POST/verifications/*/confirm"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/ApiPermission.Test.TruMeIDApi843461F6.POST..verifications.{id}.confirm"
+   }
+  },
+  "ApiverificationsidconfirmPOST1462EF2E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "confirmVerification9A29C07A",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ApiverificationsidconfirmC6362DDB"
+    },
+    "RestApiId": {
+     "Ref": "ApiF70053CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/Api/Default/verifications/{id}/confirm/POST/Resource"
+   }
+  },
+  "createVerificationServiceRoleCC13355C": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/createVerification/ServiceRole/Resource"
+   }
+  },
+  "createVerificationServiceRoleDefaultPolicyB115E073": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "createVerificationServiceRoleDefaultPolicyB115E073",
+    "Roles": [
+     {
+      "Ref": "createVerificationServiceRoleCC13355C"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/createVerification/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "createVerification4ACC18DE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-811126580896-us-east-1",
+     "S3Key": "e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6.zip"
+    },
+    "Handler": "index.createVerification",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "createVerificationServiceRoleCC13355C",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 29
+   },
+   "DependsOn": [
+    "createVerificationServiceRoleDefaultPolicyB115E073",
+    "createVerificationServiceRoleCC13355C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/createVerification/Resource",
+    "aws:asset:path": "asset.e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "attachLivenessServiceRoleD73EE080": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/attachLiveness/ServiceRole/Resource"
+   }
+  },
+  "attachLivenessServiceRoleDefaultPolicy33AD7454": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "attachLivenessServiceRoleDefaultPolicy33AD7454",
+    "Roles": [
+     {
+      "Ref": "attachLivenessServiceRoleD73EE080"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/attachLiveness/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "attachLiveness6785388B": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-811126580896-us-east-1",
+     "S3Key": "e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6.zip"
+    },
+    "Handler": "index.attachLiveness",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "attachLivenessServiceRoleD73EE080",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 29
+   },
+   "DependsOn": [
+    "attachLivenessServiceRoleDefaultPolicy33AD7454",
+    "attachLivenessServiceRoleD73EE080"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/attachLiveness/Resource",
+    "aws:asset:path": "asset.e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "confirmVerificationServiceRoleF379CB67": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/confirmVerification/ServiceRole/Resource"
+   }
+  },
+  "confirmVerificationServiceRoleDefaultPolicyB414CC17": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "confirmVerificationServiceRoleDefaultPolicyB414CC17",
+    "Roles": [
+     {
+      "Ref": "confirmVerificationServiceRoleF379CB67"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/confirmVerification/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "confirmVerification9A29C07A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-811126580896-us-east-1",
+     "S3Key": "e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6.zip"
+    },
+    "Handler": "index.confirmVerification",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "confirmVerificationServiceRoleF379CB67",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 29
+   },
+   "DependsOn": [
+    "confirmVerificationServiceRoleDefaultPolicyB414CC17",
+    "confirmVerificationServiceRoleF379CB67"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/confirmVerification/Resource",
+    "aws:asset:path": "asset.e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "getVerificationServiceRole3E382815": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/getVerification/ServiceRole/Resource"
+   }
+  },
+  "getVerificationServiceRoleDefaultPolicy8F916D7B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "TruMeID-Data:ExportsOutputFnGetAttVerifications83EAA2F4Arn43EC79E3"
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "getVerificationServiceRoleDefaultPolicy8F916D7B",
+    "Roles": [
+     {
+      "Ref": "getVerificationServiceRole3E382815"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/getVerification/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "getVerificationB35D79BD": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-811126580896-us-east-1",
+     "S3Key": "e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6.zip"
+    },
+    "Handler": "index.getVerification",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "getVerificationServiceRole3E382815",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 29
+   },
+   "DependsOn": [
+    "getVerificationServiceRoleDefaultPolicy8F916D7B",
+    "getVerificationServiceRole3E382815"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/getVerification/Resource",
+    "aws:asset:path": "asset.e7852ac66493e50aaa60f8febaae87a56acfe8764826a3b397e1d07fe68be5c6",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WPUW6DQAxEz5L/xU2DcgCSqn9RK3KAyFkc6gC7CHuDEOLu0XZblX7Nm9HIGu/gdZ/DdoOjZLZqspavMJ8VbWNwlMuMPdeoNOIEc0miRc/meHMrLKz1wal5o771U0dOY7pyZ8WaYpagJPFhsHRA+TM/NxOfSL98FaNEi2HsYC59m3pRP33Ldoo20WJa7K4VwhwjGjoWYe/Me3BWIxxv7pcXI/kFRUgFiihGcjgE25DGUcu/VR9B+6DmuxcfYFevxy7G+YrgLi+PXQ572G7uwpwNwSl3BGXSJz0WSflmAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TruMeID-Api/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiEndpoint4F160690": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ApiF70053CD"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ApiDeploymentStagev102147F91"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
